@@ -37,16 +37,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         localStorage.setItem('hotel_theme', theme);
     }, [theme]);
 
-    // Prevent hydration mismatch
+
     useEffect(() => {
         setMounted(true);
     }, []);
 
-    if (!mounted) return <>{children}</>;
+
 
     return (
         <ThemeContext.Provider value={{ theme, setTheme }}>
-            {children}
+            {mounted ? children : <div style={{ visibility: 'hidden' }}>{children}</div>}
         </ThemeContext.Provider>
     );
 }

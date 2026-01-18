@@ -16,6 +16,17 @@ export type Hotel = {
         lat: number;
         lng: number;
     };
+    rooms?: Room[];
+};
+
+export type Room = {
+    id: string;
+    name: string;
+    price: number;
+    capacity: number;
+    bed: string;
+    size: string;
+    image: string;
 };
 
 export type User = {

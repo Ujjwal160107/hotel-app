@@ -20,7 +20,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const [bookings, setBookings] = useState<Booking[]>([]);
     const [wishlist, setWishlist] = useState<number[]>([]);
 
-    // Load data from local storage on mount
+
     useEffect(() => {
         const storedBookings = localStorage.getItem('hotel_bookings');
         const storedWishlist = localStorage.getItem('hotel_wishlist');
@@ -28,7 +28,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
     }, []);
 
-    // Save to local storage whenever data changes
+
     useEffect(() => {
         localStorage.setItem('hotel_bookings', JSON.stringify(bookings));
         localStorage.setItem('hotel_wishlist', JSON.stringify(wishlist));

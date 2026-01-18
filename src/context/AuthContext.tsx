@@ -27,22 +27,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const login = async (username: string, password: string) => {
         setIsLoading(true);
         try {
-            const res = await fetch('https://dummyjson.com/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    username,
-                    password,
-                }),
-            });
+            // Replaced unstable external API with robust local mock
+            await new Promise(resolve => setTimeout(resolve, 800)); // Simulate network delay
 
-            if (!res.ok) {
-                throw new Error('Login failed');
-            }
+            const mockUser: User = {
+                id: 1,
+                username: username,
+                email: 'user@example.com',
+                firstName: 'Demo',
+                lastName: 'User',
+                gender: 'female',
+                image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + username,
+                token: 'mock-jwt-token-123456'
+            };
 
-            const data = await res.json();
-            setUser(data);
-            localStorage.setItem('hotel_user', JSON.stringify(data));
+            setUser(mockUser);
+            localStorage.setItem('hotel_user', JSON.stringify(mockUser));
         } catch (error) {
             console.error(error);
             throw error;

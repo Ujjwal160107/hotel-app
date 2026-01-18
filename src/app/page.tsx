@@ -1,65 +1,85 @@
-import Image from "next/image";
+import { SearchForm } from '@/components/features/SearchForm';
+import { HotelCard } from '@/components/features/HotelCard';
+import { hotels } from '@/data/hotels';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function Home() {
+  const featuredHotels = hotels.slice(0, 4);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col pb-20">
+
+      <section className="relative h-[85vh] md:h-[70vh] w-full flex flex-col items-center justify-center p-4">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            alt="Hero Background"
+            className="w-full h-full object-cover brightness-[0.6]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80" />
+        </div>
+
+        <div className="relative z-10 w-full max-w-5xl text-center space-y-6 mb-12 animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight drop-shadow-md">
+            Find Your Next <br />
+            <span className="text-white">Perfect Stay</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto drop-shadow-sm">
+            Discover thousands of luxury hotels, resorts, and apartments at the best prices.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="relative z-10 w-full animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-200">
+          <SearchForm />
         </div>
-      </main>
+      </section>
+
+
+      <section className="container px-4 py-16 space-y-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight">Featured Destinations</h2>
+            <p className="text-muted-foreground mt-2">Curated selection of top-rated properties</p>
+          </div>
+          <Link href="/search">
+            <Button variant="outline">View All</Button>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {featuredHotels.map((hotel) => (
+            <HotelCard key={hotel.id} hotel={hotel} />
+          ))}
+        </div>
+      </section>
+
+
+      <section className="bg-secondary/30 py-16">
+        <div className="container px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="p-6 space-y-3">
+            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+            </div>
+            <h3 className="font-bold text-lg">Best Price Guarantee</h3>
+            <p className="text-sm text-muted-foreground">We match any price you find online to ensure you get the best deal.</p>
+          </div>
+          <div className="p-6 space-y-3">
+            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
+            </div>
+            <h3 className="font-bold text-lg">Instant Booking</h3>
+            <p className="text-sm text-muted-foreground">Secure your reservation instantly with our hassle-free booking process.</p>
+          </div>
+          <div className="p-6 space-y-3">
+            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" /></svg>
+            </div>
+            <h3 className="font-bold text-lg">24/7 Support</h3>
+            <p className="text-sm text-muted-foreground">Our dedicated team is here to assist you anytime, anywhere.</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

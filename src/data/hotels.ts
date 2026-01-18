@@ -1,4 +1,36 @@
-export const hotels = [
+import { Hotel, Room } from '@/types';
+
+const standardRooms: Room[] = [
+  {
+    id: 'r1',
+    name: "Standard King Room",
+    price: 0,
+    capacity: 2,
+    bed: "1 King Bed",
+    size: "30m²",
+    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80"
+  },
+  {
+    id: 'r2',
+    name: "Deluxe Ocean View",
+    price: 50,
+    capacity: 2,
+    bed: "1 King Bed",
+    size: "35m²",
+    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80"
+  },
+  {
+    id: 'r3',
+    name: "Family Suite",
+    price: 120,
+    capacity: 4,
+    bed: "2 Queen Beds",
+    size: "50m²",
+    image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80"
+  }
+];
+
+export const hotels: Hotel[] = [
   {
     id: 1,
     name: "The Grand Budapest Hotel",
@@ -6,7 +38,7 @@ export const hotels = [
     price: 250,
     rating: 4.8,
     reviews: 1240,
-    apiPrice: 200, // For breakdown
+    apiPrice: 200,
     taxes: 50,
     image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
     images: [
@@ -17,7 +49,8 @@ export const hotels = [
     amenities: ["WiFi", "Pool", "Spa", "Bar"],
     type: "Hotel",
     description: "A famous European hotel known for its exceptional service and distinct architecture.",
-    coordinates: { lat: 47.4979, lng: 19.0402 }
+    coordinates: { lat: 47.4979, lng: 19.0402 },
+    rooms: standardRooms
   },
   {
     id: 2,
@@ -28,7 +61,7 @@ export const hotels = [
     reviews: 850,
     apiPrice: 380,
     taxes: 70,
-    image: "https://images.unsplash.com/photo-1439066615861-d1fb8bc3a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
     images: [
       "https://images.unsplash.com/photo-1439066615861-d1fb8bc3a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
       "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80"
@@ -36,7 +69,8 @@ export const hotels = [
     amenities: ["WiFi", "Pool", "Beach Access", "Gym"],
     type: "Resort",
     description: "Experience luxury living in our overwater bungalows with direct access to the ocean.",
-    coordinates: { lat: 3.2028, lng: 73.2207 }
+    coordinates: { lat: 3.2028, lng: 73.2207 },
+    rooms: standardRooms
   },
   {
     id: 3,
@@ -55,7 +89,8 @@ export const hotels = [
     amenities: ["WiFi", "Kitchen", "City View"],
     type: "Apartment",
     description: "Modern apartments in the heart of the city, perfect for business travelers and tourists.",
-    coordinates: { lat: 40.7128, lng: -74.0060 }
+    coordinates: { lat: 40.7128, lng: -74.0060 },
+    rooms: standardRooms
   },
   {
     id: 4,
@@ -71,7 +106,8 @@ export const hotels = [
     amenities: ["WiFi", "Fireplace", "Parking", "Skiing"],
     type: "Resort",
     description: "Cozy cabins with breathtaking mountain views and easy access to ski slopes.",
-    coordinates: { lat: 39.1911, lng: -106.8175 }
+    coordinates: { lat: 39.1911, lng: -106.8175 },
+    rooms: standardRooms
   },
   {
     id: 5,
@@ -87,9 +123,10 @@ export const hotels = [
     amenities: ["WiFi", "Breakfast", "AC"],
     type: "Hotel",
     description: "Affordable and convenient accommodation in central London.",
-    coordinates: { lat: 51.5074, lng: -0.1278 }
+    coordinates: { lat: 51.5074, lng: -0.1278 },
+    rooms: standardRooms
   },
-    {
+  {
     id: 6,
     name: "Luxury Plaza Hotel",
     location: "Paris, France",
@@ -103,9 +140,10 @@ export const hotels = [
     amenities: ["WiFi", "Spa", "Pool", "Bar"],
     type: "Hotel",
     description: "Elegant hotel steps away from the Eiffel Tower.",
-    coordinates: { lat: 48.8566, lng: 2.3522 }
+    coordinates: { lat: 48.8566, lng: 2.3522 },
+    rooms: standardRooms
   },
-   {
+  {
     id: 7,
     name: "Sunset Beach Bungalow",
     location: "Bali, Indonesia",
@@ -119,7 +157,8 @@ export const hotels = [
     amenities: ["WiFi", "Beach Access", "Pool"],
     type: "Resort",
     description: "Relaxing bungalows with private beach access and stunning sunsets.",
-    coordinates: { lat: -8.4095, lng: 115.1889 }
+    coordinates: { lat: -8.4095, lng: 115.1889 },
+    rooms: standardRooms
   },
   {
     id: 8,
@@ -135,7 +174,8 @@ export const hotels = [
     amenities: ["WiFi", "AC", "Restaurant"],
     type: "Hotel",
     description: "Modern rooms with views of the iconic Tokyo Tower.",
-    coordinates: { lat: 35.6586, lng: 139.7454 }
+    coordinates: { lat: 35.6586, lng: 139.7454 },
+    rooms: standardRooms
   }
 ];
 
@@ -144,7 +184,7 @@ export const amenitiesList = [
   { name: "Pool", icon: "Waves" },
   { name: "Parking", icon: "Car" },
   { name: "AC", icon: "Wind" },
-  { name: "Gem", icon: "Dumbbell" }, // Intentional typo fix in real app -> Gym
+  { name: "Gym", icon: "Dumbbell" },
   { name: "Spa", icon: "Sparkles" },
   { name: "Bar", icon: "Wine" },
   { name: "Beach Access", icon: "Umbrella" },
